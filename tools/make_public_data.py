@@ -64,11 +64,14 @@ def main(path):
 # Funding summary: only totals and counts are written (data/funding_summary.yml);
 # per-project amounts stay in the private workbook.
 import re
-# ECB annual average reference rates (EUR per unit), used to convert non-euro awards
-# by the start year of the grant. Converted totals are shown as approximate.
+# Since 2026-12-02 the workbook records every amount in euros; non-euro awards were converted
+# there at these ECB annual average rates for the start year, and the column
+# "Converted from (ECB annual average, start year)" keeps the original amount and rate.
+# A row with a note in that column counts as approximate. The rates below only apply to
+# a value still typed with a £ or $ sign.
 EUR_PER = {'GBP': {2011: 1.1522, 2015: 1.3777, 2017: 1.1407, 2019: 1.1393},
            'USD': {2016: 0.9034, 2019: 0.8933}}
-UK_FUNDERS = ('NERC', 'STFC', 'USW')
+UK_FUNDERS = ('NERC', 'STFC', 'USW')  # used for the funder groups only
 
 def _year(s):
     m = re.search(r'(19|20)\d\d', str(s)); return int(m.group()) if m else None
@@ -85,8 +88,6 @@ def _amount(v, funder, year):
         cur = 'USD' if '$' in t else ('GBP' if '£' in t else 'EUR')
         mult = 1e6 if re.search(r'\dM\b', t, re.I) else 1
         val = float(re.sub(r'[^\d.]', '', t.replace(',', ''))) * mult
-    if cur == 'EUR' and any(k in str(funder) for k in UK_FUNDERS):
-        cur = 'GBP'  # UK grants are recorded without a currency sign
     if cur != 'EUR':
         rates = EUR_PER[cur]
         rate = rates.get(year) or rates[min(rates, key=lambda y: abs(y - (year or y)))]
@@ -106,6 +107,7 @@ def funding_summary(wb):
     rows = list(wb['Projects'].iter_rows(values_only=True))
     head = [str(h).strip() if h else '' for h in rows[0]]
     i = {k: head.index(k) for k in ('Years', 'Project', 'Role', 'Funding Source (Reference)', 'Total Funding', 'UC Funding')}
+    conv = next((j for j, h in enumerate(head) if h.startswith('Converted from')), None)
     n = n_lead = n_known = 0; total = secured = 0.0; approx = False
     secured_names, by_funder, by_role = [], {}, {}
     for r in rows[1:]:
@@ -118,10 +120,13 @@ def funding_summary(wb):
         grp = _funder_group(funder); by_funder[grp] = by_funder.get(grp, 0) + 1
         rk = 'PI, Co-I or WP leader' if lead else 'Researcher or team member'
         by_role[rk] = by_role.get(rk, 0) + 1
+        converted = conv is not None and conv < len(r) and bool(r[conv])
         t, ta = _amount(r[i['Total Funding']], funder, year)
+        ta |= converted
         if t: total += t; n_known += 1; approx |= ta
         if re.search(r'\bPI\b|Coordinator', role):
             u, ua = _amount(r[i['UC Funding']], funder, year)
+            ua |= converted
             if u:
                 secured += u; approx |= ua
                 short = name.split(' – ')[0].split(' - ')[0].split(':')[0].strip()

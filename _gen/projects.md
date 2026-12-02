@@ -47,7 +47,7 @@
 - **Implementation of Agroforestry Systems (AFS) in São Tomé and Angola** (2018–2024)  
   Researcher · PI: Maria do Céu Madureira & José Paulo Sousa · African Union (HRST/ST/AURG-II/CALL1/2016)
 - **Dirty Footprints: Soil Biodiversity in Historical Anthropogenic Ecosystems** (2018)  
-  PI · PI: — · FCT Scientific Employment Stimulus
+  PI · PI: — · FCT Scientific Employment Stimulus (CEECIND/01986/2017/CP1460/CT0003)
 - **Integrating remote sensing & spectral analysis in Amazonian biodiversity** (2017)  
   Co-I · PI: Thomas Meager · STFC (ST/P003281/1)
 - **Untangling the Volcanic Earthworm Genome** (2016)  

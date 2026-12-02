@@ -2,10 +2,10 @@
 
 <section class="fund" aria-label="Funding in figures">
 <div class="fund-figs">
-<div class="fund-fig fund-main"><span class="fund-n">€1.5M</span>
+<div class="fund-fig fund-main"><span class="fund-n">€1.6M</span>
 <span class="fund-l">secured for the University of Coimbra as PI or coordinator</span>
 <span class="fund-s">FCT CEEC (Dirty Footprints), BENCHMARKS, La Caixa Monte Regen Hub, HydroDataCube4EU</span></div>
-<div class="fund-fig"><span class="fund-n">€43M+</span>
+<div class="fund-fig"><span class="fund-n">€59M+</span>
 <span class="fund-l">combined budget of the projects I have worked on</span></div>
 <div class="fund-fig"><span class="fund-n">13</span>
 <span class="fund-l">projects as PI, Co-I or work-package leader</span>
